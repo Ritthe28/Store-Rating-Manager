@@ -1,60 +1,70 @@
 # Store Rating Platform
 
-A single sign-in for administrators, customers, and store owners. The backend uses Express, Sequelize, and PostgreSQL. The frontend uses React, Vite, Tailwind CSS v4, Axios, React Router, and React Toastify.
+A web app where users can rate registered stores from 1 to 5. It has a single login for all users, and each role sees different features.
 
-## Local setup
+## Tech Stack
 
-Use Node.js 22.12 or newer and a running PostgreSQL server. Create a database named `store_rating_platform` in pgAdmin, or run `createdb -U postgres store_rating_platform` from a terminal with the PostgreSQL tools on your PATH.
+- **Backend:** Node.js, Express, Sequelize
+- **Database:** PostgreSQL
+- **Frontend:** React (Vite), Tailwind CSS
 
-In PowerShell, open two terminals in the project folder. In the first terminal:
+## Roles and Features
 
-```powershell
+**System Administrator**
+- Dashboard with total users, stores and ratings
+- Add users (admin, normal, store owner) and stores
+- View, filter and sort the users and stores lists
+- View user details (store owners also show their store rating)
+
+**Normal User**
+- Sign up, log in and change password
+- View and search stores by name and address
+- Submit and modify a rating (1 to 5) for a store
+
+**Store Owner**
+- Log in and change password
+- Dashboard with the store's average rating and the users who rated it
+
+## Folder Structure
+
+```
+backend/    Express API, models, controllers, routes
+frontend/   React app
+```
+
+## Setup
+
+### 1. Database
+Create an empty PostgreSQL database, for example `store_rating`.
+
+### 2. Backend
+```bash
 cd backend
-Copy-Item .env.example .env
-npm.cmd install
+npm install
+cp .env.example .env     # then fill in your database details and JWT_SECRET
+npm start                # tables are created automatically on first start
+node seed.js      # creates the default admin (run once)
 ```
 
-Update `backend/.env` with your PostgreSQL username and password, database port if needed, and a random `JWT_SECRET`. Keep the sample `ADMIN_EMAIL` and `ADMIN_PASSWORD` for a local demo, or set your own before seeding. Then run:
-
-```powershell
-npm.cmd start
+### 3. Frontend
+```bash
+cd frontend
+npm install
+cp .env.example .env     # set VITE_BACKEND_URL, e.g. http://localhost:4000
+npm run dev
 ```
 
-Once the backend is running, open the second terminal in the project folder and create the administrator:
+Open the URL shown in the terminal (usually http://localhost:5173).
 
-```powershell
-cd backend
-npm.cmd run seed
-```
+## Default Admin Login
 
-Then start the frontend in that terminal:
+- **Email:** admin@example.com
+- **Password:** Admin@123
 
-```powershell
-cd ../frontend
-Copy-Item .env.example .env
-npm.cmd install
-npm.cmd run dev
-```
+## Form Validations
 
-Open http://localhost:5173. The default backend address is `http://localhost:4000/api`. If you change a default address, update `FRONTEND_URL` in the backend and `VITE_BACKEND_URL` in the frontend accordingly. On other shells, use `cp` and `npm` in place of `Copy-Item` and `npm.cmd`.
-
-## Default local administrator
-
-- Email: `admin@example.com`
-- Password: `Admin@123`
-
-Rerunning the seed preserves the existing administrator's password. The backend creates missing tables on startup.
-
-API responses use HTTP 200 for both success and errors. Check the JSON `success` field and read `message` when it is false.
-
-## Try the role flows
-
-1. Log in as the administrator. Open **Users** and add a **Store owner** with a name between 20 and 60 characters. Open **Stores** and add a store linked to that owner.
-2. Log out, sign up as a customer, and rate the store. Change the rating from the same row. The submitted rating count stays at one.
-3. Log in as the owner to see the new average and the customer who rated the store. Each owner can manage one store. Customer and owner accounts can change their password from the navbar.
-4. Log back in as the administrator to view platform totals and check the owner's rating in **Users → View details**. Use **Search** to apply filters or click a column header to change the sort order.
-
-## Build the frontend
-
-In the `frontend` folder, run `npm.cmd run build`. The generated files are in `frontend/dist`.
-
+- **Name:** 20 to 60 characters
+- **Address:** maximum 400 characters
+- **Password:** 8 to 16 characters, at least one uppercase letter and one special character
+- **Email:** valid email format
+- **Rating:** 1 to 5
