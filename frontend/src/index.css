@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@layer base {
+  body { @apply bg-gray-50 text-gray-800; }
+  h1 { @apply text-2xl font-semibold; }
+  h2 { @apply text-lg font-semibold; }
+  input, select, textarea { @apply mt-1 block min-h-11 w-full min-w-0 rounded border border-gray-300 bg-white p-2 text-base; }
+  button, select { @apply cursor-pointer; }
+  button:disabled { @apply cursor-not-allowed opacity-60; }
+  th, td { @apply border-b border-gray-200 p-3 text-left; }
+  th { @apply bg-gray-50; }
+  td { @apply break-words; }
+  tbody tr:hover { @apply bg-gray-50; }
+  nav a { @apply inline-flex min-h-11 items-center rounded px-3 py-2 text-sm; }
+  nav a[aria-current="page"] { @apply bg-teal-50 text-teal-800; }
+}
+
+@layer components {
+  .site-width { @apply mx-auto w-full max-w-6xl px-3 sm:px-5 lg:px-6; }
+  .panel { @apply rounded border border-gray-200 bg-white; }
+  .button { @apply inline-flex min-h-11 items-center justify-center rounded border border-gray-300 bg-white px-3 py-2 text-sm font-medium hover:bg-gray-100; }
+  .primary { @apply border-teal-800 bg-teal-800 text-white hover:bg-teal-900; }
+  .text-link { @apply text-sm font-medium text-teal-800 hover:underline; }
+}
